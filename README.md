@@ -28,10 +28,11 @@ git clone https://github.com/Vanilla-OS/live-iso.git && cd live-iso
 3.) Run the build:
 
 ```sh
-docker run --privileged -i -v /proc:/proc \
-   -v ${PWD}:/working_dir \
+podman run --privileged -i -v /proc:/proc \
+   -v ${PWD}:/working_dir:z \
+   --userns=keep-id \
    -w /working_dir \
-   ghcr.io/vanilla-os/pico:main \
+   ghcr.io/vanilla-os/pico:dev \
    /bin/bash -s etc/terraform.conf < build.sh
  ```
 
